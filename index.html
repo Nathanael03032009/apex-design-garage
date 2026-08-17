@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Design | Design Automotivo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">APEX <span>DESIGN</span></div>
+        
+        <button class="mobile-menu-btn" onclick="toggleMenuMobile()" aria-label="Abrir Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="nav-container" id="navContainer">
+            <ul class="nav-links">
+                <li><a href="#home" onclick="fecharMenuMobile()" data-i18n="nav-home">Início</a></li>
+                <li><a href="#destaques" onclick="fecharMenuMobile()" data-i18n="nav-destaques">Ofertas</a></li>
+                <li><a href="#sobre" onclick="fecharMenuMobile()" data-i18n="nav-sobre">Empresa</a></li>
+                <li><a href="#projetos" onclick="fecharMenuMobile()" data-i18n="nav-feed">Feed</a></li>
+                <li><a href="#orcamento" onclick="fecharMenuMobile()" data-i18n="nav-orcamento">Orçamento</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button class="btn-add" onclick="abrirModalCarro(); fecharMenuMobile();"><i class="fas fa-plus"></i> <span data-i18n="btn-add">Publicar Carro</span></button>
+                <button class="btn-share" onclick="abrirModalShare(); fecharMenuMobile();"><i class="fas fa-share-alt"></i> <span data-i18n="btn-share">Compartilhar</span></button>
+                <button class="btn-config" onclick="abrirModalConfig(); fecharMenuMobile();"><i class="fas fa-cog"></i></button>
+                <button class="btn-login" onclick="abrirModal(); fecharMenuMobile();"><span data-i18n="btn-login">Entrar</span></button>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 data-i18n="hero-title">O Futuro do Design Automotivo</h1>
+            <p data-i18n="hero-subtitle">Transformando conceitos em realidade com precisão, aerodinâmica e elegância.</p>
+            <a href="#orcamento" class="btn-primary" data-i18n="hero-btn">Solicitar Orçamento</a>
+        </div>
+    </section>
+
+    <section id="destaques" class="ads-section">
+        <div class="section-title">
+            <span class="badge" data-i18n="ads-badge">Serviços & Parcerias</span>
+            <h2 data-i18n="ads-title">Destaques e Pacotes Exclusivos</h2>
+        </div>
+        
+        <div class="ads-grid">
+            <div class="ad-card promo-banner">
+                <div class="ad-tag">20% OFF</div>
+                <div class="ad-icon"><i class="fas fa-cube"></i></div>
+                <h3>Modelagem 3D Completa</h3>
+                <p>Garanta rendering em 8K e superfícies classe A com condições especiais este mês.</p>
+                <a href="#orcamento" class="btn-ad">Contratar Pacote</a>
+            </div>
+
+            <div class="ad-card featured-banner">
+                <div class="ad-tag">EXCLUSIVO</div>
+                <div class="ad-icon"><i class="fas fa-wind"></i></div>
+                <h3>Simulação Aerodinâmica CFD</h3>
+                <p>Otimize o arrasto e a sustentação do seu hipercarro com nossa engenharia de ponta.</p>
+                <a href="#orcamento" class="btn-ad">Saber Mais</a>
+            </div>
+
+            <div class="ad-card partner-banner">
+                <div class="ad-tag">CONSULTORIA</div>
+                <div class="ad-icon"><i class="fas fa-crown"></i></div>
+                <h3>Apex Bespoke VIP</h3>
+                <p>Acompanhamento direto com os chefes de design automotivo do início à fabricação.</p>
+                <a href="#orcamento" class="btn-ad">Agendar Reunião</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="sobre-section">
+        <div class="sobre-container">
+            <div class="sobre-texto">
+                <h2 data-i18n="sobre-title">Sobre a Apex Design</h2>
+                <p data-i18n="sobre-desc1">Fundada em 2020, a <strong>Apex Design Automotivo</strong> é um estúdio especializado em desenvolvimento conceitual, modelagem 3D, simulação aerodinâmica CFD e customização de alta performance para supercarros e veículos exclusivos.</p>
+                <p data-i18n="sobre-desc2">Unimos a engenharia de precisão com a arte automotiva, entregando projetos sob medida para marcas, colecionadores e entusiastas do automobilismo no Brasil e no exterior.</p>
+                <div class="estatisticas">
+                    <div class="stat-item">
+                        <h3>+150</h3>
+                        <p data-i18n="stat-1">Projetos Entregues</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p data-i18n="stat-2">Modelagem em 3D</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>6 Anos</h3>
+                        <p data-i18n="stat-3">No Mercado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projetos" class="portfolio">
+        <h2 data-i18n="feed-title">Feed de Conceitos e Membros</h2>
+        <div class="grid-projetos" id="gridProjetos">
+            <p id="noPostsMessage" class="no-posts-msg">Nenhuma publicação cadastrada ainda. Seja o primeiro a publicar!</p>
+        </div>
+    </section>
+
+    <section id="orcamento" class="orcamento-section">
+        <h2 data-i18n="orcamento-title">Solicite um Orçamento de Projeto</h2>
+        <p data-i18n="orcamento-subtitle">Preencha os detalhes abaixo e nossa equipe de designers entrará em contato.</p>
+        <form id="orcamentoForm" class="orcamento-form">
+            <div class="input-group">
+                <label for="orcNome" data-i18n="lbl-nome">Seu Nome</label>
+                <input type="text" id="orcNome" required placeholder="Digite seu nome completo">
+            </div>
+            <div class="input-group">
+                <label for="orcEmail" data-i18n="lbl-contato">Seu E-mail / WhatsApp</label>
+                <input type="text" id="orcEmail" required placeholder="email@exemplo.com ou (00) 00000-0000">
+            </div>
+            <div class="input-group">
+                <label for="orcTipo" data-i18n="lbl-tipo">Tipo de Projeto</label>
+                <select id="orcTipo" required>
+                    <option value="" data-i18n="opt-select">Selecione uma opção...</option>
+                    <option value="Modelagem 3D">Modelagem 3D Exterior</option>
+                    <option value="Design de Interior">Design de Interior Automotivo</option>
+                    <option value="Bodykit Customizado">Bodykit e Kit Aerodinâmico Customizado</option>
+                    <option value="Consultoria Completa">Consultoria de Concept Car Completo</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="orcDetalhes" data-i18n="lbl-detalhes">Detalhes da Ideia</label>
+                <textarea id="orcDetalhes" rows="4" required placeholder="Descreva suas ideias, referências e objetivos..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width" data-i18n="btn-enviar-orc">Enviar Solicitação</button>
+        </form>
+    </section>
+
+    <div id="modalLogin" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal()">&times;</span>
+            <h2 data-i18n="login-title">Área do Cliente</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="seu@email.com">
+                </div>
+                <div class="input-group">
+                    <label for="password" data-i18n="lbl-senha">Senha</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary full-width" data-i18n="btn-entrar">Acessar Conta</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalCarro" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close-btn" onclick="fecharModalCarro()">&times;</span>
+            <h2 data-i18n="pub-title">Publicar Seu Veículo</h2>
+            <form id="carroForm">
+                <div class="input-group">
+                    <label for="nomeCarro" data-i18n="pub-nome">Nome / Modelo do Carro</label>
+                    <input type="text" id="nomeCarro" required placeholder="Ex: Apex GT Concept">
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="potenciaCarro" data-i18n="pub-potencia">Potência (cv)</label>
+                        <input type="number" id="potenciaCarro" placeholder="Ex: 500">
+                    </div>
+                    <div class="input-group">
+                        <label for="anoCarro" data-i18n="pub-ano">Ano do Modelo</label>
+                        <input type="number" id="anoCarro" placeholder="Ex: 2026">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="motorCarro">Motorização</label>
+                        <select id="motorCarro">
+                            <option value="Elétrico">100% Elétrico</option>
+                            <option value="Híbrido">Híbrido</option>
+                            <option value="V8 Twin-Turbo">V8 Twin-Turbo</option>
+                            <option value="V12 Aspirado">V12 Aspirado</option>
+                            <option value="Combustão">Gasolina / Flex</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="categoriaCarro">Categoria</label>
+                        <select id="categoriaCarro">
+                            <option value="Hipercarro">Hipercarro</option>
+                            <option value="Superesportivo">Superesportivo</option>
+                            <option value="Gran Turismo">Gran Turismo</option>
+                            <option value="Track Day">Track Day</option>
+                            <option value="Conceito Urbano">Conceito Urbano</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="descricaoCarro" data-i18n="pub-desc">Descrição do Projeto</label>
+                    <input type="text" id="descricaoCarro" required placeholder="Ex: Modificação aerodinâmica e pintura customizada">
+                </div>
+
+                <div class="input-group">
+                    <label for="arquivoImagem" data-i18n="pub-file">Carregar Imagem</label>
+                    <input type="file" id="arquivoImagem" accept="image/*" onchange="previewImagem(event)">
+                </div>
+                <div class="input-group">
+                    <label for="imagemCarro" data-i18n="pub-url">Ou cole a URL da Imagem</label>
+                    <input type="url" id="imagemCarro" placeholder="https://exemplo.com/imagem.jpg">
+                </div>
+
+                <div id="imagePreviewContainer" class="preview-box" style="display: none;">
+                    <img id="imagePreview" src="" alt="Prévia da imagem">
+                </div>
+
+                <button type="submit" class="btn-primary full-width" data-i18n="pub-btn">Publicar no Feed</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalConfig" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close-btn" onclick="fecharModalConfig()">&times;</span>
+            <h2 data-i18n="config-title">Painel de Configurações</h2>
+            
+            <div class="config-sections">
+                <div class="config-group">
+                    <h3><i class="fas fa-sliders-h"></i> <span data-i18n="cfg-pref">Preferências do Sistema</span></h3>
+                    
+                    <div class="input-group">
+                        <label data-i18n="config-theme">Aparência / Tema</label>
+                        <div class="theme-options">
+                            <button type="button" class="btn-theme active" id="btnThemeDark" onclick="alterarTema('dark')"><i class="fas fa-moon"></i> <span data-i18n="theme-dark">Escuro</span></button>
+                            <button type="button" class="btn-theme" id="btnThemeLight" onclick="alterarTema('light')"><i class="fas fa-sun"></i> <span data-i18n="theme-light">Claro</span></button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="selectIdioma" data-i18n="config-lang">Idioma do Site</label>
+                        <select id="selectIdioma" onchange="alterarIdioma(this.value)">
+                            <option value="pt">Português (Brasil)</option>
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="ja">日本語 (Japonês)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="config-group">
+                    <h3><i class="fas fa-bell"></i> Notificações & Som</h3>
+                    
+                    <div class="toggle-row">
+                        <span>Notificações por E-mail</span>
+                        <label class="switch">
+                            <input type="checkbox" id="chkEmailNotif" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <span>Sons da Interface</span>
+                        <label class="switch">
+                            <input type="checkbox" id="chkAudioNotif" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <span>Perfil Público no Feed</span>
+                        <label class="switch">
+                            <input type="checkbox" id="chkPublicProfile" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="config-group">
+                    <h3><i class="fas fa-headset"></i> Suporte e Ajuda</h3>
+                    <p class="support-desc">Precisa de auxílio técnico ou tem dúvidas sobre seus projetos?</p>
+                    
+                    <div class="support-actions">
+                        <button class="btn-support" onclick="abrirAtendimentoSuporte()"><i class="fas fa-comment-dots"></i> Falar com Suporte</button>
+                        <button class="btn-support" onclick="abrirFAQ()"><i class="fas fa-question-circle"></i> Perguntas Frequentes (FAQ)</button>
+                        <button class="btn-support danger" onclick="reportarProblema()"><i class="fas fa-bug"></i> Reportar Bug</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-primary full-width" onclick="salvarConfiguracoes()" style="margin-top: 15px;">Salvar Preferências</button>
+        </div>
+    </div>
+
+    <div id="modalShare" class="modal">
+        <div class="modal-content text-center">
+            <span class="close-btn" onclick="fecharModalShare()">&times;</span>
+            <h2 data-i18n="share-title">Compartilhar Site</h2>
+            <p data-i18n="share-subtitle">Escolha como deseja compartilhar:</p>
+            
+            <div class="share-buttons">
+                <button class="btn-share-option whatsapp" onclick="compartilharWhatsApp()"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button class="btn-share-option twitter" onclick="compartilharTwitter()"><i class="fab fa-twitter"></i> Twitter/X</button>
+                <button class="btn-share-option copy" onclick="copiarLink()"><i class="fas fa-copy"></i> <span data-i18n="btn-copy">Copiar Link</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="ai-widget">
+        <button class="ai-toggle-btn" onclick="toggleChatIA()"><i class="fas fa-robot"></i> <span class="ai-btn-text" data-i18n="ai-btn">Suporte IA</span></button>
+        <div class="ai-chat-box" id="aiChatBox">
+            <div class="ai-chat-header">
+                <span>Apex IA Assistant</span>
+                <span class="close-chat" onclick="toggleChatIA()">&times;</span>
+            </div>
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="msg ai">Olá! Sou a Inteligência Artificial da Apex Design. Como posso te ajudar hoje?</div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="aiInput" placeholder="Digite sua dúvida..." onkeypress="enviarMensagemIA(event)">
+                <button onclick="processarMensagemIA()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-info">
+            <p><strong>Apex Design Automotivo Ltda.</strong></p>
+            <p>contato@apexdesign.com | +55 (11) 99999-8888</p>
+            <p>São Paulo - SP | Brasil</p>
+        </div>
+        <hr class="footer-divider">
+        <p>&copy; 2026 Apex Design Automotivo. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
